@@ -1,0 +1,10 @@
+{
+    "name": "skvare/civicrm-extension",
+    "description": "CiviCRM extension for Behat.",
+    "type": "behat-extension",
+    "require": {
+        "behat/behat": "~3.2",
+        "friends-of-behat/mink-extension": "^2.7.1"
+    },
+    "minimum-stability": "dev"
+}
