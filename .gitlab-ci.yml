@@ -21,4 +21,4 @@ publish:
       fi
   only:
     - tags
-    - master
+    - main
