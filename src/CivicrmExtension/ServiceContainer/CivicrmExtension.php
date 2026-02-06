@@ -50,7 +50,7 @@ class CivicrmExtension implements Extension {
     ]);
 
     $definition->addTag(ContextExtension::INITIALIZER_TAG);
-    $container->setDefinition('civicrm_extension.context_initializer', $definition);
+    $container->setDefinition('skvare_civicrm_extension.context_initializer', $definition);
   }
 
   /**
