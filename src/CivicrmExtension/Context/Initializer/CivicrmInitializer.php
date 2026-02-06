@@ -2,16 +2,16 @@
 
 namespace Skvare\CivicrmExtension\Context\Initializer;
 
-use Skvare\CivicrmExtensions\Context\CivicrmContext;
+use Skvare\CivicrmExtension\Context\CivicrmContext;
 use Behat\Behat\Context\Context;
 use Behat\Behat\Context\Initializer\ContextInitializer;
 
 class CivicrmInitializer implements ContextInitializer {
-  
-  private string $civicrmNotification;
 
-  public function __construct(string $civicrm_notification) {
-    $this->civicrmNotification = $civicrm_notification;
+  private array $notifications;
+
+  public function __construct(array $notifications) {
+    $this->notifications = $notifications;
   }
 
   public function initializeContext(Context $context) {
@@ -19,6 +19,6 @@ class CivicrmInitializer implements ContextInitializer {
       return;
     }
 
-    $context->initializeConfig($this->civicrmNotification);
+    $context->initializeConfig($this->notifications);
   }
 }

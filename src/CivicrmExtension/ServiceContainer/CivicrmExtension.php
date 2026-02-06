@@ -31,14 +31,17 @@ class CivicrmExtension implements Extension {
    * {@inheritdoc}
    */
   public function configure(ArrayNodeDefinition $builder) {
-    $builder
-      ->addDefaultsIfNotSet()
-        ->children()
-          ->scalarNode('civicrm_notification')
-            ->defaultValue('#crm-notification-container')
-          ->end()
-        ->end()
-      ->end();
+    $builder->
+    children()->
+    arrayNode('notifications')->
+      addDefaultsIfNotSet()->
+      children()->
+        scalarNode('success_notification_selector')->end()->
+        scalarNode('warning_notification_selector')->end()->
+        scalarNode('info_notification_selector')->end()->
+        scalarNode('error_notification_selector')->end()->
+      end()->
+    end();
   }
 
   /**
@@ -46,7 +49,7 @@ class CivicrmExtension implements Extension {
    */
   public function load(ContainerBuilder $container, array $config) {
     $definition = new Definition(CivicrmInitializer::class, [
-      $config['civicrm_notification'],
+      $config['notifications'],
     ]);
 
     $definition->addTag(ContextExtension::INITIALIZER_TAG);

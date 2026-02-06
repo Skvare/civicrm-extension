@@ -3,44 +3,26 @@
 namespace Skvare\CivicrmExtension\Context;
 
 use Behat\Behat\Tester\Exception\PendingException;
+use Behat\Mink\Exception\ExpectationException;
 use Behat\MinkExtension\Context\RawMinkContext;
 use Behat\Step\Given;
+use Behat\Step\Then;
 
-class CivicrmContext extends RawMinkContext {
+class CivicrmContext extends RawCivicrmContext {
 
-  private string $civicrmNotification;
-
-  /**
-   * Initializes context.
-   */
-  public function __construct() {
-    // TODO: Rely on Drupal for now.
-    \Drupal::service('civicrm')->initialize();
+  #[Then('I should see the success notification( containing) :message')]
+  public function assertSuccessNotification($message) {
+    $this->assert(
+      $message,
+      'success_notification_selector',
+      "The page '%s' does not contain any success messages",
+      "The page '%s' does not contain the success message '%s'",
+    );
   }
 
-  /**
-   * {@inheritdoc}
-   */
-  public function initializeConfig(string $civicrm_notification) {
-    $this->civicrmNotification = $civicrm_notification;
-  }
-
-  #[Given('I say Hello World')]
-  public function helloWorld() {
-    throw new PendingException('Test');
-  }
-
-  /**
-   * Manual teardown of entity created from the UI.
-   */
-  #[Then('delete the :entity with :property :value')]
+  #[Given('I mark the :entity with :property :value for deletion')]
   public function deleteCivicrmEntity($entity, $property, $value): void {
-    civicrm_api4($entity, 'delete', [
-      'where' => [
-        [$property, '=', $value],
-      ],
-      'checkPermissions' => FALSE,
-    ]);
+    $this->deleteEntities[$entity][] = [$property => $value];
   }
 
 }
