@@ -15,6 +15,8 @@ use Civi\Api4\Group;
  */
 class RawCivicrmContext extends RawMinkContext {
 
+  protected array $storedResult = [];
+  protected array $contacts = [];
   protected array $deleteEntities = [];
 
   private array $notifications;
@@ -90,11 +92,25 @@ class RawCivicrmContext extends RawMinkContext {
   /**
    * Returns the CSS selector for notifications.
    */
-  public function getNotificationsSelector($name) {
+  protected function getNotificationsSelector($name) {
     if (!isset($this->notifications[$name])) {
       throw new \Exception(sprintf('No such selector configured: %s', $name));
     }
     return $this->notifications[$name];
+  }
+
+  /**
+   * Click on an element.
+   */
+  protected function clickElement($element) {
+    $page = $this->getSession()->getPage();
+    $element = $page->find('css', $element);
+
+    if (empty($element)) {
+      throw new Exception("No html element found for the selector ('$selector')");
+    }
+
+    $element->click();
   }
 
 }
